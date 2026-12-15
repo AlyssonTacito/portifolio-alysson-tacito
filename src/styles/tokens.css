@@ -1,0 +1,43 @@
+:root {
+  /* superfície */
+  --pagina: #0b0909;
+  --pagina-2: #120e0e;
+  --card: #161111;
+
+  /* vermelho */
+  --verm: #e8261c;        /* bloco: botão, ponto final, play, alça */
+  --verm-claro: #ff4a3d;  /* números e palavras em vermelho */
+  --verm-hover: #ff3b30;
+  --grad-titulo: linear-gradient(180deg, #c9241b 0%, #4d0e0b 100%);
+  --grad-card: linear-gradient(160deg, #8e1a14 0%, #4e0e0b 100%);
+
+  /* texto */
+  --txt: #f3eeec;
+  --cinza: #b3abaa;
+  --cinza-2: #807877;
+  --fio: rgb(255 255 255 / 0.09);
+  --fio-forte: rgb(255 255 255 / 0.16);
+
+  /* ferramenta dos agentes */
+  --sel: #3ea2ff;
+  --medida: #1b8cf2;
+  --guia: #ff3e9a;
+
+  /* tipos */
+  --f-display: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
+  --f-mao: 'Caveat Variable', 'Caveat', cursive;
+  --f-texto: 'Manrope Variable', 'Manrope', system-ui, sans-serif;
+
+  /* medidas */
+  --m: clamp(20px, 3.3vw, 48px);
+  --nav-h: 64px;
+  --raio: 14px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ?reel: o branco das letras desce para não estourar na gravação com o celular */
+html.reel {
+  --txt: color-mix(in srgb, #f3eeec calc(var(--reel) * 100%), #6b6463);
+  scrollbar-width: none;
+}
+html.reel::-webkit-scrollbar { display: none; }

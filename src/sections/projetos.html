@@ -1,0 +1,48 @@
+<section class="secao projetos" id="projetos" data-palco="projetos" aria-labelledby="projetos-titulo">
+  <div class="cab">
+    <p class="rotulo" data-b="t"><b>01</b> / Projetos selecionados</p>
+    <h2 class="titulo" id="projetos-titulo" data-b="n" data-aj="-120,0">Sites que vendem a ideia.</h2>
+    <a class="link-seta sel" href="https://github.com/AlyssonTacito?tab=repositories" target="_blank" rel="noopener" data-b="f">Código no GitHub <span class="seta" aria-hidden="true">→</span></a>
+  </div>
+
+  <div class="filtros" data-b="f">
+    <div class="abas" role="tablist" aria-label="Filtrar projetos">
+      <button class="aba sel ativa" role="tab" aria-selected="true" data-filtro="todos">Todos</button>
+      <button class="aba sel" role="tab" aria-selected="false" data-filtro="lancamento">Lançamentos</button>
+      <button class="aba sel" role="tab" aria-selected="false" data-filtro="negocio">Negócios</button>
+      <button class="aba sel" role="tab" aria-selected="false" data-filtro="experimento">3D &amp; scroll</button>
+    </div>
+    <label class="busca">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.9 12.1l4.8 4.8-1.4 1.4-4.8-4.8A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z"/></svg>
+      <span class="sr">Buscar projeto por nome, tipo ou ferramenta</span>
+      <input type="search" placeholder="Buscar por nome ou ferramenta" autocomplete="off" spellcheck="false">
+    </label>
+  </div>
+
+  <ul class="grade" id="grade">
+    <!-- @projetos -->
+  </ul>
+  <div class="grade__vazio" hidden>
+    <p>Nenhum projeto com “<span></span>”.</p>
+    <button class="btn btn--linha sel" type="button" data-limpar>Limpar a busca</button>
+  </div>
+  <div class="grade__mais">
+    <button class="btn btn--linha sel" type="button" data-mais aria-expanded="false" data-b="f">Ver todos os projetos (<!-- @total -->) <span aria-hidden="true">+</span></button>
+  </div>
+
+  <div class="ferr">
+    <div class="ferr__cab">
+      <p class="rotulo" data-b="t">Feito com</p>
+      <h3 class="ferr__titulo" data-b="t">As ferramentas de sempre.</h3>
+      <div class="ferr__ctrl" data-b="f">
+        <button class="anel sel" type="button" data-ferr="ant" aria-label="Voltar a faixa"><svg viewBox="0 0 24 24"><path d="M15.4 5.4 9.8 12l5.6 6.6-1.5 1.3L7.2 12l6.7-7.9z"/></svg></button>
+        <button class="anel sel" type="button" data-ferr="pausa" aria-label="Pausar a faixa" aria-pressed="false"><svg viewBox="0 0 24 24"><path class="i-pausa" d="M7 5h3.5v14H7zm6.5 0H17v14h-3.5z"/></svg></button>
+        <button class="anel sel" type="button" data-ferr="prox" aria-label="Avançar a faixa"><svg viewBox="0 0 24 24"><path d="m8.6 5.4 5.6 6.6-5.6 6.6 1.5 1.3 6.7-7.9-6.7-7.9z"/></svg></button>
+        <button class="link-seta sel" type="button" data-ferr="todas" aria-expanded="false">Ver todas (<!-- @ferramentas-total -->) <span class="seta" aria-hidden="true">+</span></button>
+      </div>
+    </div>
+    <div class="faixa" data-b="f">
+      <ul class="faixa__trilho"><!-- @ferramentas --><!-- @ferramentas-copia --></ul>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,104 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--pagina); color-scheme: dark; }
+body {
+  margin: 0;
+  background: var(--pagina);
+  color: var(--txt);
+  font-family: var(--f-texto);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  position: relative;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button, input, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+h1, h2, h3, p, ul, ol, figure, blockquote { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+::selection { background: var(--verm); color: #fff; }
+
+.grao {
+  position: fixed; inset: 0; z-index: 90; pointer-events: none;
+  background: url('/img/grao.png') repeat; background-size: 256px; opacity: 0.55; mix-blend-mode: overlay;
+}
+.pular {
+  position: absolute; left: 12px; top: -60px; z-index: 200;
+  background: var(--verm); color: #fff; padding: 10px 16px; border-radius: 8px; font-weight: 700;
+}
+.pular:focus { top: 12px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- peças comuns ---------- */
+.wrap { padding-inline: var(--m); }
+.secao { position: relative; padding: clamp(84px, 11vw, 150px) var(--m); }
+.fio-top { border-top: 1px solid var(--fio); }
+
+.rotulo {
+  font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cinza);
+  display: inline-flex; gap: 10px; align-items: center;
+}
+.rotulo b { color: var(--verm-claro); font-weight: 800; }
+.titulo {
+  font-family: var(--f-texto); font-weight: 800; letter-spacing: -0.06em; line-height: 0.95;
+  font-size: clamp(40px, 6.2vw, 92px);
+}
+.titulo .v, .v { color: var(--verm-claro); }
+.cond { font-family: var(--f-display); font-weight: 400; letter-spacing: 0.005em; text-transform: uppercase; }
+.lead { color: var(--cinza); font-size: clamp(16px, 1.25vw, 18px); max-width: 46ch; }
+.mao { font-family: var(--f-mao); font-weight: 600; }
+
+.cab {
+  display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px 48px;
+  margin-bottom: clamp(36px, 5vw, 64px);
+}
+.cab .rotulo { grid-column: 1 / -1; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 48px; padding: 0 24px; border-radius: 999px;
+  background: var(--verm); color: #fff; font-weight: 700; font-size: 15px;
+  transition: background 0.25s, transform 0.2s var(--ease);
+}
+.btn:hover { background: var(--verm-hover); }
+.btn .seta { display: inline-block; transition: transform 0.3s var(--ease); }
+.btn:hover .seta { transform: translateY(3px); }
+.btn--linha { background: transparent; border: 1px solid var(--fio-forte); }
+.btn--linha:hover { background: rgb(255 255 255 / 0.05); }
+
+.link-seta { display: inline-flex; gap: 8px; align-items: center; font-weight: 700; font-size: 14px; color: var(--txt); min-height: 44px; }
+.link-seta .seta { transition: transform 0.3s var(--ease); color: var(--verm-claro); }
+.link-seta:hover .seta { transform: translateX(4px); }
+
+.anel {
+  display: inline-grid; place-items: center; flex: none;
+  width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--verm);
+  color: var(--verm-claro); transition: background 0.25s, color 0.25s;
+}
+.anel svg { width: 18px; height: 18px; fill: currentColor; }
+a:hover > .anel, button:hover > .anel, .anel:hover { background: var(--verm); color: #fff; }
+
+.ponto-q { display: inline-block; width: 0.16em; height: 0.16em; background: var(--verm); margin-left: 0.04em; vertical-align: baseline; }
+
+/* ---------- seleção do editor (hover e foco no que é clicável) ---------- */
+.sel { position: relative; outline: none; }
+.sel::before, .sel::after {
+  content: ''; position: absolute; pointer-events: none; opacity: 0; transition: opacity 0.15s;
+}
+.sel::before { inset: -6px; border: 1px solid var(--sel); border-radius: 3px; }
+.sel::after {
+  inset: -9px;
+  background:
+    linear-gradient(var(--sel), var(--sel)) top left / 7px 7px no-repeat,
+    linear-gradient(var(--sel), var(--sel)) top right / 7px 7px no-repeat,
+    linear-gradient(var(--sel), var(--sel)) bottom left / 7px 7px no-repeat,
+    linear-gradient(var(--sel), var(--sel)) bottom right / 7px 7px no-repeat;
+}
+.sel:focus-visible::before, .sel:focus-visible::after { opacity: 1; }
+@media (hover: hover) {
+  html:not(.rolando) .sel:hover::before, html:not(.rolando) .sel:hover::after { opacity: 1; }
+}
+.sel:active { transform: scale(0.97); }
+.btn.sel::before { border-radius: 999px; inset: -5px; }
+html.rolando .sel, html.rolando a, html.rolando button { pointer-events: none; }

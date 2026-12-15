@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Alysson Tacito · Desenvolvedor front-end</title>
+  <meta name="description" content="Alysson Tacito, desenvolvedor front-end. Sites rápidos, responsivos e bem cuidados: landing pages de lançamento, sites para negócios e experiências com animação e 3D.">
+  <meta name="theme-color" content="#0b0909">
+  <meta property="og:title" content="Alysson Tacito · Desenvolvedor front-end">
+  <meta property="og:description" content="Sites rápidos, responsivos e bem cuidados para negócios que querem ser encontrados e lembrados.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/img/projetos/ciao.webp">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/img/projetos/ciao.webp" as="image">
+  <script>
+    // Liga ou desliga os agentes que montam a página na frente de quem visita.
+    // true = o site abre já montado, sem os cursores e sem a barra do pé.
+    var SEM_AGENTES = false;
+
+    (function () {
+      var r = document.documentElement, q = location.search;
+      r.classList.add('js');
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      var reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var pronto = SEM_AGENTES || reduz || /[?&]pronto\b/.test(q);
+      // ?reel ou ?reel=0.75: baixa o branco das letras e esconde a barra de rolagem (gravar a tela com o celular)
+      var reel = q.match(/[?&]reel(?:=([\d.]+))?/);
+      if (reel) {
+        r.classList.add('reel');
+        r.style.setProperty('--reel', reel[1] || '0.82');
+      }
+      if (pronto) r.classList.add('pronto');
+      else {
+        r.classList.add('montando');
+        // Rede de segurança: se o JS não subir em 6 s, a página aparece pronta.
+        window.__socorro = setTimeout(function () {
+          r.classList.remove('montando');
+          r.classList.add('pronto');
+        }, 6000);
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="pular" href="#projetos">Pular para os projetos</a>
+  <div class="grao" aria-hidden="true"></div>
+
+  <!-- @secao nav -->
+  <main id="topo">
+    <!-- @secao hero -->
+    <!-- @secao projetos -->
+    <!-- @secao bastidor -->
+    <!-- @secao sobre -->
+    <!-- @secao trajetoria -->
+    <!-- @secao contato -->
+  </main>
+  <!-- @secao rodape -->
+  <!-- @secao barra -->
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
